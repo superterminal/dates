@@ -1,148 +1,398 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>A Special Invite 🌸</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to top right, #fceabb, #f8b500);
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #333;
-      position: relative;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>You're Invited �💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .card {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 1.5rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      max-width: 400px;
-      z-index: 2;
-      position: relative;
-      animation: fadeInUp 1.2s ease-out;
-    }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffb6d5 30%, #ffc8dd 60%, #fde2e4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4a2040;
+            position: relative;
+            overflow: hidden;
+        }
 
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      animation: fadeIn 1.4s ease-in;
-    }
+        /* Floating tennis balls */
+        .ball {
+            position: absolute;
+            font-size: 1.6rem;
+            opacity: 0;
+            z-index: 1;
+            animation: floatBall 12s infinite ease-in-out;
+            pointer-events: none;
+        }
 
-    p {
-      font-size: 1.1rem;
-      margin: 1rem 0 2rem;
-      animation: fadeIn 1.6s ease-in;
-    }
+        @keyframes floatBall {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
 
-    .btn {
-      background-color: #ff7f50;
-      color: white;
-      border: none;
-      padding: 0.75rem 1.5rem;
-      font-size: 1rem;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      animation: fadeIn 1.8s ease-in;
-    }
+            10% {
+                opacity: 0.8;
+            }
 
-    .btn:hover {
-      background-color: #ff6347;
-    }
+            50% {
+                transform: translateY(40vh) rotate(180deg) scale(1);
+                opacity: 0.9;
+            }
 
-    .footer {
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: #555;
-      z-index: 2;
-      position: relative;
-    }
+            90% {
+                opacity: 0.5;
+            }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(0.6);
+                opacity: 0;
+            }
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0;
+            z-index: 1;
+            animation: floatHeart 16s infinite ease-in-out;
+            pointer-events: none;
+        }
 
-    /* Flower Emoji Animation */
-    .flower {
-      position: absolute;
-      font-size: 2rem;
-      animation: bloom 15s infinite ease-in-out;
-      opacity: 0.7;
-      z-index: 1;
-    }
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) scale(0.3);
+                opacity: 0;
+            }
 
-    @keyframes bloom {
-      0% {
-        transform: scale(0.2) translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      25% {
-        transform: scale(1) translateY(20vh) rotate(90deg);
-        opacity: 1;
-      }
-      75% {
-        transform: scale(0.8) translateY(80vh) rotate(270deg);
-        opacity: 0.7;
-      }
-      100% {
-        transform: scale(0.5) translateY(110vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-  </style>
+            15% {
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(35vh) scale(1);
+                opacity: 0.8;
+            }
+
+            85% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-20vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 2.5rem 2rem 2rem;
+            border-radius: 2rem;
+            box-shadow:
+                0 8px 32px rgba(219, 112, 147, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            max-width: 420px;
+            width: 90%;
+            z-index: 2;
+            position: relative;
+            animation: cardPop 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .tennis-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #c2185b;
+            margin-bottom: 0.3rem;
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 0.3s;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #7b4064;
+            margin-bottom: 1.5rem;
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Details */
+        .details {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0 1.5rem;
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 0.7s;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #880e4f;
+            padding: 0.35rem 0;
+        }
+
+        .detail-row .icon {
+            font-size: 1.3rem;
+        }
+
+        .message {
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #5c2349;
+            margin-bottom: 1.5rem;
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 0.9s;
+        }
+
+        /* Button */
+        .btn-wrap {
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 1.1s;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+            color: #fff;
+            border: none;
+            padding: 0.85rem 2.2rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 18px rgba(216, 27, 96, 0.35);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent);
+            border-radius: 50px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 24px rgba(216, 27, 96, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        #response {
+            margin-top: 1.2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #c2185b;
+            min-height: 1.5em;
+            transition: all 0.4s ease;
+        }
+
+        .confetti {
+            position: fixed;
+            font-size: 1.5rem;
+            z-index: 10;
+            pointer-events: none;
+            animation: confettiFall 2.5s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(60vh) rotate(720deg) scale(0.3);
+            }
+        }
+
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #a0506e;
+            z-index: 2;
+            position: relative;
+            animation: fadeSlide 1.2s ease-out both;
+            animation-delay: 1.4s;
+        }
+
+        /* Sparkle on YES */
+        .sparkle-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 2.2rem;
+            border: 2px solid transparent;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .card.confirmed .sparkle-ring {
+            border-color: #f48fb1;
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(244, 143, 177, 0.4);
+        }
+    </style>
 </head>
+
 <body>
 
-<!-- Script to Animate Flower Emojis -->
-<script>
-  const flowersContainer = document.body;
+    <!-- Floating elements script -->
+    <script>
+        const emojis = ['🎾', '🏸', '💗', '🌸', '💕', '✨'];
+        for (let i = 0; i < 35; i++) {
+            const el = document.createElement('div');
+            const emoji = emojis[i % emojis.length];
+            const isHeart = ['💗', '💕', '🌸', '✨'].includes(emoji);
+            el.classList.add(isHeart ? 'heart' : 'ball');
+            el.textContent = emoji;
+            el.style.left = `${Math.random() * 100}vw`;
+            el.style.animationDelay = `${Math.random() * 14}s`;
+            el.style.animationDuration = `${10 + Math.random() * 8}s`;
+            document.body.appendChild(el);
+        }
+    </script>
 
-  // Create and animate the 🌸 emoji
-  for (let i = 0; i < 30; i++) {
-    const flower = document.createElement('div');
-    flower.classList.add('flower');
-    flower.textContent = '🌸';
-    flower.style.left = `${Math.random() * 100}vw`; // Random horizontal position
-    flower.style.top = `-10vh`; // Start just above the screen
-    flower.style.animationDelay = `${Math.random() * 10}s`; // Randomize animation delay
-    flower.style.transform = `scale(${0.3 + Math.random() * 0.5})`; // Randomize initial size
-    flowersContainer.appendChild(flower);
-  }
-</script>
+    <!-- Invite Card -->
+    <div class="card" id="card">
+        <div class="sparkle-ring"></div>
+        <div class="tennis-icon">🎾</div>
+        <h1>Game, Set, Date!</h1>
+        <p class="subtitle">You've been officially invited 💌</p>
 
-<!-- Invite Card -->
-<div class="card">
-  <h1>Hey there 🌼</h1>
-  <p>Would you like to go on a picnic and a walk with me this <b>Thursday @ 2PM</b>? Dress casually. </p>
-  <button class="btn" onclick="sayYes()">Yes, I'd love to 💖</button>
-  <p id="response" style="margin-top: 1.5rem; font-weight: bold;"></p>
-</div>
+        <div class="details">
+            <div class="detail-row">
+                <span class="icon">📅</span>
+                <span>Saturday</span>
+            </div>
+            <div class="detail-row">
+                <span class="icon">🕛</span>
+                <span>12:00 PM</span>
+            </div>
+            <div class="detail-row">
+                <span class="icon">🎾</span>
+                <span>Tennis Date</span>
+            </div>
+        </div>
 
-<div class="footer">
-  Made with love by someone who can’t wait to see you. 🌷
-</div>
+        <p class="message">
+            Dress sporty & cute — it's you and me on the court! 💖<br />
+            Bring your best game (and your prettiest smile).
+        </p>
 
-<script>
-  function sayYes() {
-    const response = document.getElementById("response");
-    response.textContent = "Yay! I’m so excited! 💕";
-  }
-</script>
+        <div class="btn-wrap">
+            <button class="btn" onclick="sayYes()">I'm in! Let's play �</button>
+        </div>
+
+        <p id="response"></p>
+    </div>
+
+    <div class="footer">
+        Made with love & a little spin serve �💗
+    </div>
+
+    <script>
+        function sayYes() {
+            const response = document.getElementById("response");
+            const card = document.getElementById("card");
+            response.textContent = "Yay! See you on the court, beautiful! 🥰🎾";
+            card.classList.add("confirmed");
+
+            // Burst confetti
+            const confettiEmojis = ['💗', '🎾', '✨', '💕', '🌸', '🏆', '💖'];
+            for (let i = 0; i < 25; i++) {
+                const c = document.createElement('div');
+                c.classList.add('confetti');
+                c.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                c.style.left = `${30 + Math.random() * 40}vw`;
+                c.style.top = `${20 + Math.random() * 20}vh`;
+                c.style.animationDelay = `${Math.random() * 0.6}s`;
+                c.style.animationDuration = `${1.5 + Math.random() * 1.5}s`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        }
+    </script>
 
 </body>
+
 </html>
